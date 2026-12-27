@@ -9,7 +9,7 @@ description = "Make things the same real size on every monitor, and stop the cur
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "undoed" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["monitor", "dpi", "scaling", "hyprland", "sway", "wayland", "multi-monitor", "hidpi"]
 classifiers = [
     "Environment :: Console",

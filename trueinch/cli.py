@@ -143,7 +143,16 @@ def as_json(plan, backend) -> str:
     }, indent=2)
 
 
+def _utf8_out() -> None:
+    # Windows pipes default to cp1252, which has no box-drawing characters
+    for stream in (sys.stdout, sys.stderr):
+        enc = (getattr(stream, "encoding", None) or "").lower().replace("-", "")
+        if enc != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_out()
     a = parser().parse_args(argv)
     ink = draw.ink_for(force={"always": True, "never": False}.get(a.color))
 
