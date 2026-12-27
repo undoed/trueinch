@@ -24,7 +24,7 @@ and a window. No dependencies beyond Python.
 pipx install git+https://github.com/undoed/trueinch
 ```
 
-On Windows you can skip Python and grab `trueinch-gui.exe` from the
+On Windows you can skip Python and grab `trueinch-gui-…-windows.exe` from the
 [releases](https://github.com/undoed/trueinch/releases). Arch users have a
 PKGBUILD in [`packaging/aur`](packaging/aur/PKGBUILD).
 
