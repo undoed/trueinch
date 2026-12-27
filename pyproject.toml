@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trueinch"
+dynamic = ["version"]
+description = "Make things the same real size on every monitor, and stop the cursor jumping between them"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "undoed" }]
+requires-python = ">=3.9"
+keywords = ["monitor", "dpi", "scaling", "hyprland", "sway", "wayland", "multi-monitor", "hidpi"]
+classifiers = [
+    "Environment :: Console",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+    "Topic :: System :: Hardware",
+]
+
+[project.urls]
+Homepage = "https://github.com/undoed/trueinch"
+Issues = "https://github.com/undoed/trueinch/issues"
+
+[project.scripts]
+trueinch = "trueinch.cli:main"
+
+[project.gui-scripts]
+trueinch-gui = "trueinch.gui:main"
+
+[tool.setuptools]
+packages = ["trueinch", "trueinch.backends"]
+
+[tool.setuptools.dynamic]
+version = { attr = "trueinch.__version__" }

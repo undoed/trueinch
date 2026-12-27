@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            suffix: windows.exe
+          - os: ubuntu-22.04
+            suffix: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - name: cli
+        run: pyinstaller --onefile --name trueinch tools/entry_cli.py
+      - name: gui
+        if: runner.os == 'Windows'
+        run: pyinstaller --onefile --windowed --name trueinch-gui tools/entry_gui.py
+      - name: rename
+        shell: bash
+        run: |
+          mkdir out
+          for f in dist/*; do
+            base=$(basename "$f" .exe)
+            cp "$f" "out/${base}-${GITHUB_REF_NAME}-${{ matrix.suffix }}"
+          done
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+
+  pypi:
+    # turn on by adding a trusted publisher on pypi.org and setting the repo
+    # variable PUBLISH_PYPI to true
+    if: vars.PUBLISH_PYPI == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1

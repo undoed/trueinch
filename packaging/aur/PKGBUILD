@@ -1,0 +1,29 @@
+# Maintainer: undoed
+pkgname=trueinch
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Make things the same real size on every monitor, and stop the cursor jumping between them"
+arch=(any)
+url="https://github.com/undoed/trueinch"
+license=(MIT)
+depends=(python)
+optdepends=('tk: for trueinch gui')
+makedepends=(python-build python-installer python-setuptools python-wheel)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')  # fill in with updpkgsums after tagging
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  python -m unittest discover -s tests -t .
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
